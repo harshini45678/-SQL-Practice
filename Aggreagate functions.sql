@@ -59,15 +59,16 @@ values
 
 select sum(quantity * unit_price) as total_revenue from sales;
 select avg(unit_price) as unit_price from sales;
-select min(quantity) as min_quantity from sales;
-select max(quantity) as max_quantity from sales;
-
+select min(quantity) as min_quantity,
+       max(quantity) as max_quantity from sales;
+       
 select category,sum(quantity * unit_price) as total_revenue from sales group by category;
 select salesperson,avg(quantity) as avg_quantity from sales group by salesperson;
 
-select product_name,sum(unit_price) as total_units_sold,
-	   sum(quantity*unit_price) as total_revenue from sales
-       group by product_name order by total_revenue desc;
+select product_name, sum(quantity) as total_units_sold,
+                     sum(quantity * unit_price) as total_revenue from sales
+                     group by product_name
+					 order by total_revenue desc;
 
 select category,sum(quantity*unit_price) as total_revenue from sales
                     group by category 
